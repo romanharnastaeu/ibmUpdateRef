@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM i & Db2 for i September 2025 Updates - Complete Reference Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="nav-header">
+            <div class="container">
+                <div class="nav-content">
+                    <h1 class="nav-title">
+                        IBM i & Db2 Updates Reference
+                    </h1>
+                    <div class="nav-actions">
+                        <button id="themeToggleBtn" class="img-btn btn--secondary" title="Toggle theme">
+                            <span id="themeToggleEmoji">Light/Dark</span>
+                        </button>
+                        <button id="viewAllBtn" class="btn btn--secondary">View All Updates</button>
+                        <button id="codeExamplesBtn" class="btn btn--outline">Code Examples</button>
+                        <div class="search-container">
+                            <input type="text" id="searchInput" placeholder="Search features and code examples..." class="search-input">
+                            <button id="searchBtn" class="search-btn">🔍</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="breadcrumb" id="breadcrumb" style="display: none;">
+            <div class="container">
+                <div class="breadcrumb-items" id="breadcrumbItems"></div>
+            </div>
+        </nav>
+
+        <main id="dashboard" class="dashboard">
+            <section class="hero">
+                <div class="container">
+                    <h1 class="hero-title">IBM i & Db2 for i September 2025 Updates</h1>
+                    <p class="hero-subtitle">Complete Developer & DBA Reference Guide</p>
+                    <p class="hero-description">
+                        Complete documentation of the latest enhancements and SQL services that bring 
+                        modern capabilities to IBM i 7.4, 7.5, and 7.6. Featuring detailed code examples, 
+                        syntax highlighting, and practical implementation guides.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">54</span>
+                            <span class="stat-label">Total Features</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">105+</span>
+                            <span class="stat-label">Code Examples</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">142+</span>
+                            <span class="stat-label">SQL Services</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">IBM i Versions</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary" onclick="document.querySelector('.categories').scrollIntoView({behavior: 'smooth'})">
+                            Explore Features
+                        </button>
+                        <button class="btn btn--outline" onclick="showCodeExamplesView()">
+                            View Code Examples
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-access">
+                <div class="container">
+                    <h2>Quick Access</h2>
+                    <div class="quick-links">
+                        <button class="quick-link" onclick="showCategoryView('core')">
+                            <span class="quick-icon">⚡</span>
+                            Core DB2 Enhancements
+                        </button>
+                        <button class="quick-link" onclick="showCategoryView('services')">
+                            <span class="quick-icon">🛠️</span>
+                            SQL Services
+                        </button>
+                        <button class="quick-link" onclick="performSearch('uuid')">
+                            <span class="quick-icon">🆔</span>
+                            UUID Functions
+                        </button>
+                        <button class="quick-link" onclick="performSearch('security')">
+                            <span class="quick-icon">🔒</span>
+                            Security Features
+                        </button>
+                        <button class="quick-link" onclick="performSearch('audit')">
+                            <span class="quick-icon">📋</span>
+                            Audit Services
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categories">
+                <div class="container">
+                    <h2>Feature Categories</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" data-category="core">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2L2 7v10c0 5.55 3.84 9.739 9 11 5.16-1.261 9-5.45 9-11V7l-10-5z"/>
+                                    </svg>
+                                </div>
+                                <div class="category-meta">
+                                    <h3 class="category-title">Core Db2 Enhancements</h3>
+                                    <p class="category-count">6 Major Features</p>
+                                </div>
+                            </div>
+                            <p class="category-description">
+                                Revolutionary database engine improvements including parallel processing, 
+                                data change table references, multifactor authentication, and advanced 
+                                query optimization capabilities with code examples.
+                            </p>
+                            <div class="category-highlights">
+                                <span class="highlight-tag">Parallel Processing</span>
+                                <span class="highlight-tag">Data Change Tables</span>
+                                <span class="highlight-tag">UUID Functions</span>
+                                <span class="highlight-tag">MFA Support</span>
+                            </div>
+                            <button class="category-btn btn btn--primary">
+                                Explore Core Features
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <div class="category-card" data-category="services">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                                    </svg>
+                                </div>
+                                <div class="category-meta">
+                                    <h3 class="category-title">SQL Services</h3>
+                                    <p class="category-count">7 Service Categories</p>
+                                </div>
+                            </div>
+                            <p class="category-description">
+                                SQL-based services for performance monitoring, security management, 
+                                storage administration, work management, communication services, and system 
+                                optimization with detailed implementation examples.
+                            </p>
+                            <div class="category-highlights">
+                                <span class="highlight-tag">Performance Services</span>
+                                <span class="highlight-tag">Security Services</span>
+                                <span class="highlight-tag">Audit Services</span>
+                                <span class="highlight-tag">Storage Services</span>
+                            </div>
+                            <button class="category-btn btn btn--primary">
+                                Explore SQL Services
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ptf-info">
+                <div class="container">
+                    <h2>PTF Availability Schedule</h2>
+                    <p class="ptf-description">All enhancements will be available on November 21, 2025</p>
+                    <div class="ptf-grid">
+                        <div class="ptf-card">
+                            <div class="ptf-header">
+                                <h4>SF99950</h4>
+                                <span class="ptf-level">Level 11</span>
+                            </div>
+                            <p class="ptf-desc">IBM i 7.5 TR6 timed enhancements</p>
+                            <span class="ptf-date">November 21, 2025</span>
+                        </div>
+                        <div class="ptf-card">
+                            <div class="ptf-header">
+                                <h4>SF99704</h4>
+                                <span class="ptf-level">Level 32</span>
+                            </div>
+                            <p class="ptf-desc">IBM i 7.4 enhancements</p>
+                            <span class="ptf-date">November 21, 2025</span>
+                        </div>
+                        <div class="ptf-card">
+                            <div class="ptf-header">
+                                <h4>SF99960</h4>
+                                <span class="ptf-level">Level 2</span>
+                            </div>
+                            <p class="ptf-desc">IBM i 7.6 base enhancements</p>
+                            <span class="ptf-date">November 21, 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <main id="categoryView" class="category-view" style="display: none;">
+            <div class="container">
+                <div class="view-header">
+                    <div class="header-content">
+                        <h1 id="categoryTitle"></h1>
+                        <p id="categoryDescription" class="header-description"></p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="backToDashboard" class="btn btn--outline">
+                            ← Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+                <div id="featuresList" class="features-grid"></div>
+            </div>
+        </main>
+
+        <main id="featureDetail" class="feature-detail" style="display: none;">
+            <div class="container">
+                <div class="detail-header">
+                    <button id="backToCategory" class="btn btn--outline">← Back</button>
+                    <div class="detail-actions">
+                        <button id="bookmarkFeature" class="btn btn--secondary bookmark-btn">
+                            <span class="bookmark-icon">🔖</span>
+                            <span class="bookmark-text">Bookmark</span>
+                        </button>
+                        <button id="printFeature" class="btn btn--secondary" onclick="window.print()">
+                            <span>🖨️</span> Print
+                        </button>
+                    </div>
+                </div>
+                <div id="featureContent" class="feature-content"></div>
+            </div>
+        </main>
+
+        <main id="searchResults" class="search-results" style="display: none;">
+            <div class="container">
+                <div class="view-header">
+                    <div class="header-content">
+                        <h1 id="searchTitle">Search Results</h1>
+                        <p id="searchDescription" class="header-description"></p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="backFromSearch" class="btn btn--outline">
+                            ← Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+                <div id="searchResultsList" class="features-grid"></div>
+            </div>
+        </main>
+
+        <main id="codeExamples" class="code-examples-view" style="display: none;">
+            <div class="container">
+                <div class="view-header">
+                    <div class="header-content">
+                        <h1>Code Examples</h1>
+                        <p class="header-description">Browse all code snippets. Click any snippet to jump to its full context.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="backFromCodeExamples" class="btn btn--outline">← Back to Dashboard</button>
+                    </div>
+                </div>
+                <div id="codeExamplesList" class="features-grid"></div>
+            </div>
+        </main>
+
+        <main id="allUpdates" class="all-updates-view" style="display: none;">
+            <div class="container">
+                <div class="view-header">
+                    <div class="header-content">
+                        <h1>All Updates</h1>
+                        <p class="header-description">A consolidated list of every feature and SQL service included in this app.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="backFromAllUpdates" class="btn btn--outline">← Back to Dashboard</button>
+                    </div>
+                </div>
+                <div id="allUpdatesList" class="features-grid"></div>
+            </div>
+        </main>
+
+        
+
+        <div id="toast" class="toast"></div>
+        
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <span>Resources</span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="IBM1.pdf" download class="btn btn--secondary">Download Presentation 1 (PDF)</a>
+                        <a href="IBM2.pdf" download class="btn btn--secondary">Download Presentation 2 (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
